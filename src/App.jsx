@@ -1,15 +1,13 @@
 import React from 'react';
-import FlowerScene from './components/FlowerScene';
-import Particles from './components/Particles';
-import FlowerSVG from './components/FlowerSVG';
+import Home from './components/Home';
+
 import { HashRouter, Routes, Route } from 'react-router-dom';
 function App() {
   return (
      <HashRouter>
       <Routes>
-        <Route path="/" element={<FlowerScene />} />
-        <Route path="/FlowerSVG" element={<FlowerSVG />} />
-        <Route path="/Particles" element={<Particles />} />
+        <Route path="/" element={<Home />} />
+        
       </Routes>
     </HashRouter>
   );

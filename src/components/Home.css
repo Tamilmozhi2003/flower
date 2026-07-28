@@ -1,0 +1,735 @@
+/* Home.css - Production-Ready Stylesheet for Interactive Room */
+
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap');
+
+:root {
+  /* Light Mode Colors (changed to Dark Moody Slate to show light) */
+  --bg-wall-light: #1E293B;
+  --bg-floor-light: #0F172A;
+  --trim-light: #334155;
+  --text-light: #F8FAFC;
+  
+  /* Dark Mode Colors */
+  --bg-wall-dark: #0B0E14;
+  --bg-floor-dark: #05070A;
+  --trim-dark: #1A202C;
+  --text-dark: #E2E8F0;
+
+  /* Door Colors */
+  --door-panda-frame: #1A1A1A;
+  --door-panda-panel: #2C2C2E;
+  --door-teddy-frame: #4A2E1B;
+  --door-teddy-panel: #5C3A21;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Outfit', sans-serif;
+  user-select: none;
+}
+
+/* Room Container */
+.room-container {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: background-color 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.room-wall {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 72vh;
+  z-index: 1;
+  transition: background-color 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding-top: 5vh;
+}
+.room-floor {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 28vh;
+  z-index: 2;
+  transition: background-color 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: inset 0 20px 40px rgba(0, 0, 0, 0.05);
+}
+
+/* Floor Perspective Grid Lines for Premium Look */
+.room-floor::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    linear-gradient(to right, rgba(0,0,0,0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0,0,0,0.02) 1px, transparent 1px);
+  background-size: 80px 40px;
+  transform: perspective(300px) rotateX(60deg);
+  transform-origin: top center;
+  opacity: 0.8;
+  transition: opacity 0.8s ease;
+}
+
+/* Baseboard Trim */
+.room-trim {
+  position: absolute;
+  top: 72vh;
+  left: 0;
+  width: 100%;
+  height: 12px;
+  z-index: 3;
+  transition: background-color 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+
+/* Theme Application */
+.room-container.light-on {
+  background-color: var(--bg-wall-light);
+}
+.room-container.light-on .room-wall {
+  background-color: var(--bg-wall-light);
+}
+.room-container.light-on .room-floor {
+  background-color: var(--bg-floor-light);
+}
+.room-container.light-on .room-trim {
+  background-color: var(--trim-light);
+}
+.room-container.light-on .room-floor::before {
+  background-image: 
+    linear-gradient(to right, rgba(0,0,0,0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0,0,0,0.03) 1px, transparent 1px);
+}
+
+.room-container.light-off {
+  background-color: var(--bg-wall-dark);
+}
+.room-container.light-off .room-wall {
+  background-color: var(--bg-wall-dark);
+}
+.room-container.light-off .room-floor {
+  background-color: var(--bg-floor-dark);
+}
+.room-container.light-off .room-trim {
+  background-color: var(--trim-dark);
+}
+.room-container.light-off .room-floor::before {
+  background-image: 
+    linear-gradient(to right, rgba(255,255,255,0.02) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255,255,255,0.01) 1px, transparent 1px);
+}
+
+/* Header UI Elements */
+.room-header {
+  text-align: center;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.room-title {
+  font-size: 2.2rem;
+  font-weight: 600;
+  margin-bottom: 8px;
+  letter-spacing: -0.5px;
+  transition: color 0.8s ease;
+}
+
+.room-subtitle {
+  font-size: 1rem;
+  font-weight: 300;
+  opacity: 0.7;
+  transition: color 0.8s ease;
+}
+
+.light-on .room-title { color: var(--text-light); }
+.light-on .room-subtitle { color: var(--text-light); }
+.light-off .room-title { color: var(--text-dark); }
+.light-off .room-subtitle { color: var(--text-dark); }
+
+/* Central Light Switch Assembly */
+.light-switch-assembly {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 8;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform-origin: top center;
+}
+
+/* Cable wire */
+.light-wire {
+  width: 2px;
+  height: 33vh;
+  background-color: #333333;
+  transition: background-color 0.8s ease;
+}
+.light-off .light-wire {
+  background-color: #777777;
+}
+
+/* Modern Pendant Shade */
+.light-bulb-svg {
+  width: 44px;
+  height: 44px;
+  cursor: pointer;
+  filter: drop-shadow(0 4px 8px rgba(0,0,0,0.15));
+}
+
+.light-shade {
+  fill: #2C2C2E;
+  transition: fill 0.6s ease;
+}
+
+.light-lens {
+  fill: #3A3A3C;
+  transition: fill 0.5s ease, filter 0.5s ease;
+}
+
+/* Glow State when Light is On */
+.light-on .light-lens {
+  fill: #FFFFFF;
+  filter: drop-shadow(0 0 12px #FDE047);
+}
+
+.light-on .light-shade {
+  fill: #3E3E42;
+}
+
+/* Pull Cord Switch String */
+.pull-cord {
+  width: 1.5px;
+  height: 100px;
+  background: repeating-linear-gradient(
+    to bottom,
+    #777,
+    #777 4px,
+    transparent 4px,
+    transparent 8px
+  );
+  position: relative;
+  transform-origin: top center;
+  transition: transform 0.2s ease-out;
+}
+
+/* Pull Bead Handle */
+.pull-cord-bead {
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 8px;
+  height: 10px;
+  background: radial-gradient(circle, #D4AF37, #AA7C11);
+  border-radius: 50%;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+}
+
+/* Glowing Aura Overlay */
+.light-aura {
+  position: absolute;
+  top: 15vh;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 65vw;
+  height: 65vw;
+  max-width: 700px;
+  max-height: 700px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(253, 224, 71, 0.4) 0%, rgba(253, 224, 71, 0.1) 45%, transparent 70%);
+  z-index: 4;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.light-on .light-aura {
+  opacity: 1;
+}
+
+/* Volumetric Light Cone Beam */
+.light-cone {
+  position: absolute;
+  top: calc(33vh + 32px); /* Matches bottom of hanging lamp */
+  left: 50%;
+  transform: translateX(-50%);
+  width: 320px;
+  height: 60vh;
+  background: linear-gradient(to bottom, rgba(253, 224, 71, 0.3) 0%, rgba(253, 224, 71, 0.08) 50%, transparent 100%);
+  clip-path: polygon(45% 0%, 55% 0%, 100% 100%, 0% 100%);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 3;
+}
+
+.light-on .light-cone {
+  opacity: 1;
+}
+
+/* Interactive Cable Swing Animations */
+.light-switch-assembly.swing-right {
+  animation: cableSwingRight 3.8s ease-in-out forwards;
+}
+
+.light-switch-assembly.swing-left {
+  animation: cableSwingLeft 3.8s ease-in-out forwards;
+}
+
+/* Keyframes for Cable Swing */
+@keyframes cableSwingRight {
+  0%, 26% { transform: translateX(-50%) rotate(0deg); }
+  26.3% { transform: translateX(-50%) rotate(0deg); } /* Paw hits switch string at 1.0s */
+  32% { transform: translateX(-50%) rotate(18deg); }
+  40% { transform: translateX(-50%) rotate(-12deg); }
+  48% { transform: translateX(-50%) rotate(8deg); }
+  58% { transform: translateX(-50%) rotate(-5deg); }
+  68% { transform: translateX(-50%) rotate(3deg); }
+  78% { transform: translateX(-50%) rotate(-1deg); }
+  90%, 100% { transform: translateX(-50%) rotate(0deg); }
+}
+
+@keyframes cableSwingLeft {
+  0%, 26% { transform: translateX(-50%) rotate(0deg); }
+  26.3% { transform: translateX(-50%) rotate(0deg); } /* Paw hits switch string at 1.0s */
+  32% { transform: translateX(-50%) rotate(-18deg); }
+  40% { transform: translateX(-50%) rotate(12deg); }
+  48% { transform: translateX(-50%) rotate(-8deg); }
+  58% { transform: translateX(-50%) rotate(5deg); }
+  68% { transform: translateX(-50%) rotate(-3deg); }
+  78% { transform: translateX(-50%) rotate(1deg); }
+  90%, 100% { transform: translateX(-50%) rotate(0deg); }
+}
+
+
+/* Dual Door Setup Area */
+.doors-wrapper {
+  position: absolute;
+  bottom: 28vh; /* Resting on the floor base */
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 220px;
+  perspective: 1200px;
+  z-index: 6;
+  pointer-events: none; /* Let background elements behind gap stay clickable if needed */
+}
+
+/* Single Door Container Frame */
+.door-container {
+  position: relative;
+  width: 190px;
+  height: 310px;
+  pointer-events: auto; /* Enable clicks on the door assemblies */
+  cursor: default;
+  transform-style: preserve-3d;
+}
+
+.door-container.active {
+  cursor: pointer;
+}
+
+/* Outer Door Frames */
+.door-frame {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border-top: 10px solid;
+  border-left: 10px solid;
+  border-right: 10px solid;
+  border-bottom: none;
+  background-color: transparent;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+  z-index: 5;
+  pointer-events: none;
+}
+
+.left-door .door-frame {
+  border-color: var(--door-panda-frame);
+}
+
+.right-door .door-frame {
+  border-color: var(--door-teddy-frame);
+}
+
+/* Behind-the-door Darkness Room Layer */
+.dark-interior {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  right: 10px;
+  bottom: 0;
+  background-color: #030406;
+  box-shadow: inset 0 5px 25px rgba(0,0,0,0.9);
+  z-index: 1;
+  overflow: hidden;
+  border-radius: 4px 4px 0 0;
+}
+
+/* Door Panel Element (The opening slab) */
+.door-panel {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  right: 10px;
+  bottom: 0;
+  border-radius: 4px 4px 0 0;
+  box-shadow: 2px 2px 10px rgba(0,0,0,0.3);
+  z-index: 4;
+  transform-style: preserve-3d;
+  transition: transform 0.4s ease;
+}
+
+/* Left Door Swing Pivot (Hinged Left) */
+.left-door .door-panel {
+  background-color: var(--door-panda-panel);
+  border: 1px solid #1a1a1c;
+  transform-origin: left center;
+}
+
+/* Right Door Swing Pivot (Hinged Right) */
+.right-door .door-panel {
+  background-color: var(--door-teddy-panel);
+  border: 1px solid #3d2312;
+  transform-origin: right center;
+}
+
+/* Door Detailing (Wooden Paneling Bevel lines) */
+.door-details {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  right: 10px;
+  bottom: 10px;
+  border: 2px solid rgba(255,255,255,0.04);
+  box-shadow: inset 0 0 10px rgba(0,0,0,0.5);
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  padding: 10px;
+}
+
+.door-inset-panel {
+  width: 100%;
+  height: 42%;
+  border: 1.5px solid rgba(0,0,0,0.4);
+  background: rgba(0,0,0,0.08);
+  box-shadow: inset 1px 1px 3px rgba(0,0,0,0.6), 0.5px 0.5px 0px rgba(255,255,255,0.05);
+  border-radius: 2px;
+}
+
+/* Metal Door Knobs */
+.door-knob {
+  position: absolute;
+  top: 50%;
+  width: 16px;
+  height: 16px;
+  background: radial-gradient(circle at 35% 35%, #F0D575, #B58F22, #7D600E);
+  border-radius: 50%;
+  box-shadow: 1px 2px 4px rgba(0,0,0,0.4);
+  transform: translateY(-50%);
+  z-index: 5;
+}
+
+.door-knob::before {
+  content: '';
+  position: absolute;
+  top: 4px;
+  left: -4px;
+  width: 8px;
+  height: 8px;
+  background: linear-gradient(to right, #B58F22, #7D600E);
+  border-radius: 1px;
+  z-index: -1;
+}
+
+.left-door .door-knob {
+  right: 14px;
+}
+
+.left-door .door-knob::before {
+  left: auto;
+  right: -3px;
+}
+
+.right-door .door-knob {
+  left: 14px;
+}
+
+/* Hover States (Slight Glow highlight for Knobs & Door panels) */
+.door-container.active:hover .door-knob {
+  background: radial-gradient(circle at 35% 35%, #FFF0AA, #D4AF37, #967210);
+  box-shadow: 0 0 6px rgba(253, 224, 71, 0.4);
+}
+
+.door-container.active:hover .door-panel {
+  filter: brightness(1.05);
+}
+
+
+/* --- ANIMATION TRIGGERS --- */
+
+/* Left Door Animations */
+.left-door.animating .door-panel {
+  animation: leftDoorSwing 3.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+.left-door.animating .character-hand-wrapper {
+  animation: leftHandReach 3.8s cubic-bezier(0.25, 0.8, 0.25, 1) forwards;
+}
+
+.left-door.animating .character-head-wrapper {
+  animation: leftHeadPeek 3.8s cubic-bezier(0.25, 0.8, 0.25, 1) forwards;
+}
+
+/* Right Door Animations */
+.right-door.animating .door-panel {
+  animation: rightDoorSwing 3.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+.right-door.animating .character-hand-wrapper {
+  animation: rightHandReach 3.8s cubic-bezier(0.25, 0.8, 0.25, 1) forwards;
+}
+
+.right-door.animating .character-head-wrapper {
+  animation: rightHeadPeek 3.8s cubic-bezier(0.25, 0.8, 0.25, 1) forwards;
+}
+
+
+/* --- TIMED SEQUENCE KEYFRAMES --- */
+
+/* 1. Left Door Swing (0s-0.6s Crack, 0.6s-1.4s Hold for Hand, 1.4s-2.8s Wide Open, 2.8s-3.8s Shut/Bounce) */
+@keyframes leftDoorSwing {
+  0% { transform: rotateY(0deg); }
+  15.79% { transform: rotateY(-25deg); }    /* 0.6s - Crack Open */
+  36.84% { transform: rotateY(-25deg); }    /* 1.4s - Stay Cracked for hand */
+  44.74% { transform: rotateY(-60deg); }    /* 1.7s - Open wider for head */
+  73.68% { transform: rotateY(-60deg); }    /* 2.8s - Hold wide open */
+  86.84% { transform: rotateY(5deg); }      /* 3.3s - Overshoot past closed */
+  93.16% { transform: rotateY(-2deg); }     /* 3.54s - Bounce back slightly */
+  100% { transform: rotateY(0deg); }        /* 3.8s - Locked & Closed */
+}
+
+/* 2. Right Door Swing (Mirror of Left Door Swing) */
+@keyframes rightDoorSwing {
+  0% { transform: rotateY(0deg); }
+  15.79% { transform: rotateY(25deg); }     /* 0.6s - Crack Open */
+  36.84% { transform: rotateY(25deg); }     /* 1.4s - Stay Cracked for hand */
+  44.74% { transform: rotateY(60deg); }     /* 1.7s - Open wider for head */
+  73.68% { transform: rotateY(60deg); }     /* 2.8s - Hold wide open */
+  86.84% { transform: rotateY(-5deg); }     /* 3.3s - Overshoot past closed */
+  93.16% { transform: rotateY(2deg); }      /* 3.54s - Bounce back slightly */
+  100% { transform: rotateY(0deg); }        /* 3.8s - Locked & Closed */
+}
+
+/* 3. Panda Hand Reaching (0.6s-1.4s window, hitting wire at 1.0s) */
+.left-door .character-hand-wrapper {
+  position: absolute;
+  top: 130px;
+  right: -20px;
+  width: 140px;
+  height: 60px;
+  z-index: 2;
+  transform: translateX(20px) scale(0);
+  transform-origin: left center;
+  opacity: 0;
+}
+
+@keyframes leftHandReach {
+  0%, 15.79% {                            /* 0s to 0.6s - Hidden */
+    transform: translateX(20px) scale(0);
+    opacity: 0;
+  }
+  17.00% {                                /* 0.65s - Slides out */
+    transform: translateX(10px) scale(1);
+    opacity: 1;
+  }
+  26.32% {                                /* 1.0s - Hits cord (extends ~120px to reach center line) */
+    transform: translateX(130px) translateY(-5px) scale(1);
+    opacity: 1;
+  }
+  31.58% {                                /* 1.2s - Pulls back */
+    transform: translateX(40px) scale(1);
+    opacity: 1;
+  }
+  36.84% {                                /* 1.4s - Retracts fully & vanishes */
+    transform: translateX(20px) scale(0);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(20px) scale(0);
+    opacity: 0;
+  }
+}
+
+/* 4. Teddy Hand Reaching (0.6s-1.4s window, hitting wire at 1.0s) */
+.right-door .character-hand-wrapper {
+  position: absolute;
+  top: 130px;
+  left: -20px;
+  width: 140px;
+  height: 60px;
+  z-index: 2;
+  transform: translateX(-20px) scale(0);
+  transform-origin: right center;
+  opacity: 0;
+}
+
+@keyframes rightHandReach {
+  0%, 15.79% {                            /* 0s to 0.6s - Hidden */
+    transform: translateX(-20px) scale(0);
+    opacity: 0;
+  }
+  17.00% {                                /* 0.65s - Slides out */
+    transform: translateX(-10px) scale(1);
+    opacity: 1;
+  }
+  26.32% {                                /* 1.0s - Hits cord (extends ~120px to reach center line) */
+    transform: translateX(-130px) translateY(-5px) scale(1);
+    opacity: 1;
+  }
+  31.58% {                                /* 1.2s - Pulls back */
+    transform: translateX(-40px) scale(1);
+    opacity: 1;
+  }
+  36.84% {                                /* 1.4s - Retracts fully & vanishes */
+    transform: translateX(-20px) scale(0);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(-20px) scale(0);
+    opacity: 0;
+  }
+}
+
+/* 5. Panda Head Peek (1.4s-2.8s window, tilts 6deg to -6deg) */
+.left-door .character-head-wrapper {
+  position: absolute;
+  top: 50px;
+  right: -10px;
+  width: 110px;
+  height: 110px;
+  z-index: 2;
+  transform: translate(20px, 0px) scale(0);
+  transform-origin: center bottom;
+  opacity: 0;
+}
+
+@keyframes leftHeadPeek {
+  0%, 36.84% {                            /* 0s to 1.4s - Hidden */
+    transform: translate(20px, 0px) scale(0) rotate(0deg);
+    opacity: 0;
+  }
+  42.10% {                                /* 1.6s - Head starts peeking */
+    transform: translate(50px, -10px) scale(0.9) rotate(4deg);
+    opacity: 1;
+  }
+  47.37% {                                /* 1.8s - Tilt right */
+    transform: translate(55px, -15px) scale(1) rotate(6deg);
+    opacity: 1;
+  }
+  57.89% {                                /* 2.2s - Tilt left */
+    transform: translate(55px, -15px) scale(1) rotate(-6deg);
+    opacity: 1;
+  }
+  68.42% {                                /* 2.6s - Straighten up */
+    transform: translate(55px, -15px) scale(1) rotate(0deg);
+    opacity: 1;
+  }
+  73.68% {                                /* 2.8s - Retreat starts */
+    transform: translate(20px, 0px) scale(0.6) rotate(0deg);
+    opacity: 1;
+  }
+  78.95%, 100% {                          /* 3.0s onwards - Vanished */
+    transform: translate(20px, 0px) scale(0) rotate(0deg);
+    opacity: 0;
+  }
+}
+
+/* 6. Teddy Head Peek (1.4s-2.8s window, tilts -6deg to 6deg) */
+.right-door .character-head-wrapper {
+  position: absolute;
+  top: 50px;
+  left: -10px;
+  width: 110px;
+  height: 110px;
+  z-index: 2;
+  transform: translate(-20px, 0px) scale(0);
+  transform-origin: center bottom;
+  opacity: 0;
+}
+
+@keyframes rightHeadPeek {
+  0%, 36.84% {                            /* 0s to 1.4s - Hidden */
+    transform: translate(-20px, 0px) scale(0) rotate(0deg);
+    opacity: 0;
+  }
+  42.10% {                                /* 1.6s - Head starts peeking */
+    transform: translate(-50px, -10px) scale(0.9) rotate(-4deg);
+    opacity: 1;
+  }
+  47.37% {                                /* 1.8s - Tilt left */
+    transform: translate(-55px, -15px) scale(1) rotate(-6deg);
+    opacity: 1;
+  }
+  57.89% {                                /* 2.2s - Tilt right */
+    transform: translate(-55px, -15px) scale(1) rotate(6deg);
+    opacity: 1;
+  }
+  68.42% {                                /* 2.6s - Straighten up */
+    transform: translate(-55px, -15px) scale(1) rotate(0deg);
+    opacity: 1;
+  }
+  73.68% {                                /* 2.8s - Retreat starts */
+    transform: translate(-20px, 0px) scale(0.6) rotate(0deg);
+    opacity: 1;
+  }
+  78.95%, 100% {                          /* 3.0s onwards - Vanished */
+    transform: translate(-20px, 0px) scale(0) rotate(0deg);
+    opacity: 0;
+  }
+}
+
+/* Responsive Scaling for smaller heights / aspect ratios */
+@media (max-height: 600px) {
+  .room-floor {
+    height: 35vh;
+  }
+  .room-wall {
+    height: 65vh;
+  }
+  .room-trim {
+    top: 65vh;
+  }
+  .doors-wrapper {
+    bottom: 35vh;
+    gap: 160px;
+  }
+  .door-container {
+    width: 140px;
+    height: 230px;
+  }
+  .light-wire {
+    height: 25vh;
+  }
+}

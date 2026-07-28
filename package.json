@@ -1,7 +1,6 @@
 {
   "name": "flower",
-  "homepage": "https://github.com/Tamilmozhi2003.github.io/flower",
-  "private": true,
+  "homepage": "https://github.com/Tamilmozhi2003.github.io/lam",
   "version": "0.0.0",
   "type": "module",
   "scripts": {
@@ -11,6 +10,7 @@
     "preview": "vite preview",
     "predeploy": "npm run build",
     "deploy": "gh-pages -d dist"
+   
   },
   "dependencies": {
     "aos": "^2.3.4",
